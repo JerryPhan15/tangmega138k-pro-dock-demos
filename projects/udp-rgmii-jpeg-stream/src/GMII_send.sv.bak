@@ -1,0 +1,255 @@
+module GMII_send #(
+    parameter BOARD_MAC  = 48'h11_45_14_19_19_81,
+    parameter BOARD_IP   = {8'd192, 8'd168, 8'd3, 8'd2},
+    parameter BOARD_PORT = 16'h8000,
+    parameter DES_MAC    = 48'hE4_A8_DF_B0_EE_42,
+    parameter DES_IP     = {8'd192, 8'd168, 8'd3, 8'd3},
+    parameter DES_PORT   = 16'h8000,
+    parameter DATA_SIZE  = 16'd1472
+)(
+    input             rst_n,
+    input             GMII_GTXCLK,
+    output reg [7:0]  GMII_TXD,
+    output reg        GMII_TXEN,
+    output reg        GMII_TXER
+);
+
+localparam [63:0]  PREAMBLE_SFD = 64'h55_55_55_55_55_55_55_D5;
+localparam [111:0] MAC_DATA     = {DES_MAC, BOARD_MAC, 16'h0800};
+localparam         IPG_CYCLES   = 12'd32;
+
+localparam FILE_SIZE  = 19'd399061;
+localparam CHUNK_SIZE = 11'd1467;
+
+localparam IDLE         = 4'd0;
+localparam LOAD_WAIT    = 4'd1;
+localparam LOAD_CAPTURE = 4'd2;
+localparam PACKET_HEAD  = 4'd3;
+localparam SEND_MAC     = 4'd4;
+localparam SEND_HEADER  = 4'd5;
+localparam SEND_DATA    = 4'd6;
+localparam SEND_CRC     = 4'd7;
+localparam DELAY        = 4'd8;
+
+reg [3:0]  state;
+reg [11:0] send_cnt;
+
+reg [31:0] packet_header [0:6];
+
+wire [31:0] crc_data;
+reg         crc_rst;
+reg         crc_en;
+
+reg  [18:0] rom_addr;
+wire [7:0]  rom_data;
+
+reg [31:0] seq_num;
+reg [18:0] file_offset;
+reg [18:0] base_addr;
+reg [10:0] payload_len;
+reg [10:0] load_idx;
+
+reg [7:0] pkt_buf [0:1466];
+
+video_rom your_rom_inst (
+    .dout  (rom_data),
+    .clk   (GMII_GTXCLK),
+    .oce   (1'b1),
+    .ce    (1'b1),
+    .reset (1'b0),
+    .ad    (rom_addr)
+);
+
+wire tx_active = (state == PACKET_HEAD) ||
+                 (state == SEND_MAC)    ||
+                 (state == SEND_HEADER) ||
+                 (state == SEND_DATA)   ||
+                 (state == SEND_CRC);
+
+always @(posedge GMII_GTXCLK or negedge rst_n) begin
+    if (!rst_n) begin
+        GMII_TXEN <= 1'b0;
+        GMII_TXER <= 1'b0;
+    end else begin
+        GMII_TXEN <= tx_active;
+        GMII_TXER <= 1'b0;
+    end
+end
+
+always @(posedge GMII_GTXCLK or negedge rst_n) begin
+    if (!rst_n) begin
+        state       <= IDLE;
+        send_cnt    <= 12'd0;
+        seq_num     <= 32'd0;
+        file_offset <= 19'd0;
+        base_addr   <= 19'd0;
+        payload_len <= 11'd0;
+        load_idx    <= 11'd0;
+        rom_addr    <= 19'd0;
+        crc_rst     <= 1'b1;
+        crc_en      <= 1'b0;
+        GMII_TXD    <= 8'd0;
+    end else begin
+        case (state)
+
+            IDLE: begin
+                send_cnt <= 12'd0;
+                GMII_TXD <= 8'd0;
+                crc_rst  <= 1'b1;
+                crc_en   <= 1'b0;
+
+                packet_header[0] <= {16'h4500, DATA_SIZE + 16'd28};
+                packet_header[1] <= {16'h0000, 16'h4000};
+
+                // IP checksum cố định cho:
+                // total length = 1500, TTL=128, UDP, 192.168.3.2 -> 192.168.3.3
+                packet_header[2] <= {8'h80, 8'h11, 16'h6DBB};
+
+                packet_header[3] <= BOARD_IP;
+                packet_header[4] <= DES_IP;
+                packet_header[5] <= {BOARD_PORT, DES_PORT};
+                packet_header[6] <= {DATA_SIZE + 16'd8, 16'h0000};
+
+                base_addr <= file_offset;
+                load_idx  <= 11'd0;
+                rom_addr  <= file_offset;
+
+                if (file_offset + CHUNK_SIZE >= FILE_SIZE)
+                    payload_len <= FILE_SIZE - file_offset;
+                else
+                    payload_len <= CHUNK_SIZE;
+
+                state <= LOAD_WAIT;
+            end
+
+            // Chờ 1 clock sau khi set rom_addr vì ROM đang Pipeline
+            LOAD_WAIT: begin
+                state <= LOAD_CAPTURE;
+            end
+
+            // Capture dữ liệu ROM vào buffer
+            LOAD_CAPTURE: begin
+                pkt_buf[load_idx] <= rom_data;
+
+                if (load_idx + 11'd1 < payload_len) begin
+                    load_idx <= load_idx + 11'd1;
+                    rom_addr <= base_addr + load_idx + 19'd1;
+                    state    <= LOAD_WAIT;
+                end else begin
+                    send_cnt <= 12'd0;
+                    state    <= PACKET_HEAD;
+                end
+            end
+
+            PACKET_HEAD: begin
+                send_cnt <= (send_cnt == 12'd7) ? 12'd0 : send_cnt + 12'd1;
+                GMII_TXD <= PREAMBLE_SFD[(7 - send_cnt[2:0]) * 8 +: 8];
+
+                if (send_cnt == 12'd6)
+                    crc_rst <= 1'b0;
+
+                if (send_cnt == 12'd7) begin
+                    crc_en <= 1'b1;
+                    state  <= SEND_MAC;
+                end
+            end
+
+            SEND_MAC: begin
+                send_cnt <= (send_cnt == 12'd13) ? 12'd0 : send_cnt + 12'd1;
+                GMII_TXD <= MAC_DATA[(13 - send_cnt[3:0]) * 8 +: 8];
+
+                if (send_cnt == 12'd13)
+                    state <= SEND_HEADER;
+            end
+
+            SEND_HEADER: begin
+                send_cnt <= (send_cnt == 12'd27) ? 12'd0 : send_cnt + 12'd1;
+                GMII_TXD <= packet_header[send_cnt[11:2]][(3 - send_cnt[1:0]) * 8 +: 8];
+
+                if (send_cnt == 12'd27)
+                    state <= SEND_DATA;
+            end
+
+            SEND_DATA: begin
+                if (send_cnt == (DATA_SIZE - 1)) begin
+                    send_cnt <= 12'd0;
+                    seq_num  <= seq_num + 32'd1;
+
+                    if (file_offset + payload_len >= FILE_SIZE)
+                        file_offset <= 19'd0;
+                    else
+                        file_offset <= file_offset + payload_len;
+
+                    state <= SEND_CRC;
+                end else begin
+                    send_cnt <= send_cnt + 12'd1;
+                end
+
+                case (send_cnt)
+                    12'd0: GMII_TXD <= seq_num[31:24];
+                    12'd1: GMII_TXD <= seq_num[23:16];
+                    12'd2: GMII_TXD <= seq_num[15:8];
+                    12'd3: GMII_TXD <= seq_num[7:0];
+
+                    12'd4: begin
+                        GMII_TXD <= (file_offset + CHUNK_SIZE >= FILE_SIZE) ? 8'h01 : 8'h00;
+                    end
+
+                    default: begin
+                        if ((send_cnt - 12'd5) < payload_len)
+                            GMII_TXD <= pkt_buf[send_cnt - 12'd5];
+                        else
+                            GMII_TXD <= 8'h00;
+                    end
+                endcase
+            end
+
+            SEND_CRC: begin
+                send_cnt <= (send_cnt == 12'd3) ? 12'd0 : send_cnt + 12'd1;
+
+                if (send_cnt == 12'd0)
+                    crc_en <= 1'b0;
+
+                case (send_cnt)
+                    12'd0: GMII_TXD <= {~crc_data[24],~crc_data[25],~crc_data[26],~crc_data[27],
+                                        ~crc_data[28],~crc_data[29],~crc_data[30],~crc_data[31]};
+                    12'd1: GMII_TXD <= {~crc_data[16],~crc_data[17],~crc_data[18],~crc_data[19],
+                                        ~crc_data[20],~crc_data[21],~crc_data[22],~crc_data[23]};
+                    12'd2: GMII_TXD <= {~crc_data[8], ~crc_data[9], ~crc_data[10],~crc_data[11],
+                                        ~crc_data[12],~crc_data[13],~crc_data[14],~crc_data[15]};
+                    12'd3: GMII_TXD <= {~crc_data[0], ~crc_data[1], ~crc_data[2], ~crc_data[3],
+                                        ~crc_data[4], ~crc_data[5], ~crc_data[6], ~crc_data[7]};
+                endcase
+
+                if (send_cnt == 12'd3) begin
+                    state   <= DELAY;
+                    crc_rst <= 1'b1;
+                end
+            end
+
+            DELAY: begin
+                GMII_TXD <= 8'd0;
+                send_cnt <= (send_cnt == IPG_CYCLES - 12'd1) ? 12'd0 : send_cnt + 12'd1;
+
+                if (send_cnt == IPG_CYCLES - 12'd1)
+                    state <= IDLE;
+            end
+
+            default: begin
+                state <= IDLE;
+            end
+
+        endcase
+    end
+end
+
+crc crc32_inst (
+    .Clk     (GMII_GTXCLK),
+    .Reset   (crc_rst),
+    .Data_in (GMII_TXD),
+    .Enable  (crc_en),
+    .Crc     (crc_data),
+    .CrcNext ()
+);
+
+endmodule

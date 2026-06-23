@@ -1,0 +1,26 @@
+# Python local environment
+.venv/
+__pycache__/
+*.pyc
+
+# Gowin generated outputs
+**/impl/
+**/work/
+**/msim/work/
+
+# Local/user project settings
+*.gprj.user
+
+# Large/generated bitstreams and databases
+*.pr
+*.db
+*.bin
+*.binx
+*.fs
+*.p
+*.vg
+
+# Local metadata/cache
+**/legacy-metadata/
+**/chrome-profile/
+.claude/

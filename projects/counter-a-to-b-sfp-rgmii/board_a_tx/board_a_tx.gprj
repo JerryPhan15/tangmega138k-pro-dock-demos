@@ -1,0 +1,18 @@
+<?xml version="1" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW5AST-138B" pn="GW5AST-LV138FPG676AC1/I0">gw5ast138b-007</Device>
+    <FileList>
+        <File path="src/crc16.v" type="file.verilog" enable="1"/>
+        <File path="src/serdes/customized_phy/customized_phy.v" type="file.verilog" enable="1"/>
+        <File path="src/serdes/serdes.v" type="file.verilog" enable="1"/>
+        <File path="src/sfp_serdes_boardA_wrapper.v" type="file.verilog" enable="1"/>
+        <File path="src/sfp_tx_fsm.v" type="file.verilog" enable="1"/>
+        <File path="src/top_boardA.v" type="file.verilog" enable="1"/>
+        <File path="src/fpga_project.cst" type="file.cst" enable="1"/>
+        <File path="src/fpga_project.sdc" type="file.sdc" enable="1"/>
+        <File path="src/board_a_only.rao" type="file.gao" enable="1"/>
+    </FileList>
+</Project>

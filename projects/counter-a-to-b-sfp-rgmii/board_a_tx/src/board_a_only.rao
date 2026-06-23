@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GAO_CONFIG>
+    <Version>3.0</Version>
+    <Mode>Standard</Mode>
+    <!--
+        Board A TX — GAO config để verify TX FSM hoạt động đúng
+        ==========================================================
+        Trigger: pkt_active_fsm rising edge
+          → fires khi FSM bắt đầu gửi packet đầu tiên (sau 100ms IDLE)
+          → Pre-trigger 16 cycles: thấy cuối CRC pre-compute / ST_SEND_INIT
+          → Post-trigger 1008 cycles: thấy toàn bộ packet
+               Header:  11 bytes (A5, 5A, FID×4, PKT×2, PLEN×2, LAST)
+               Payload: 512 bytes (0x00..0xFF..0xFF)
+               CRC:     2 bytes
+               Total:   525 cycles → frame_ok ở t≈523
+
+        tx_state values (sfp_tx_fsm.v):
+          0=ST_IDLE_GAP    1=ST_PREP_PACKET   2=ST_CRC_INIT
+          3=ST_CRC_HEADER  4=ST_CRC_PAYLOAD_REQ 5=ST_CRC_PAYLOAD_WAIT
+          6=ST_CRC_PAYLOAD_GET  7=ST_SEND_INIT  8=ST_SEND_HEADER
+          9=ST_SEND_PAYLOAD_REQ 10=ST_SEND_PAYLOAD_WAIT
+          11=ST_SEND_PAYLOAD_GET 12=ST_SEND_CRC_HI 13=ST_SEND_CRC_LO
+          14=ST_FINISH_PACKET
+
+        Expected waveform (TX FSM fixed — 1 byte/clock):
+          t=-1:  tx_state=7(SEND_INIT), pkt_active=0, tx_word=0xFA
+          t=0:   pkt_active→1, tx_state→8(SEND_HEADER)
+          t=1:   tx_word=0xA5(SOF_HI), tx_data[7:0]=0xF0(whitened)
+          t=2:   tx_word=0x5A(SOF_LO), tx_data=0x0F
+          t=3-6: tx_word=frame_id bytes (0x00 cho frame_id=0)
+          t=7-8: tx_word=pkt_id bytes (0x00, 0x00)
+          t=9-10:tx_word=payload_len (0x02, 0x00 = 512)
+          t=11:  tx_word=0x01(last_pkt), tx_state→9(SEND_PAYLOAD)
+          t=12:  tx_word=0x00 (counter byte 0)
+          t=13:  tx_word=0x01 (counter byte 1)
+          ...
+          t=523: tx_word=0xFF (counter byte 511), tx_state→12(SEND_CRC_HI)
+          t=524: tx_word=CRC_HI, tx_state→13(SEND_CRC_LO)
+          t=525: tx_word=CRC_LO, tx_state→14(FINISH_PACKET)
+          t=526: tx_state→0(IDLE_GAP), pkt_active→0
+
+        Nếu thấy sai: kiểm tra tx_state và tx_word_fsm_byte để diagnose.
+    -->
+    <AoCore index="0" sample_clock="lane0_tx_clk" trig_type="0"
+            storage_depth="1024" window_num="1" capture_amount="1024"
+            implementation="0" trigger_pos="16" module_name="board_a_top"
+            force_trigger_by_falling_edge="false" capture_init_data_enabled="false">
+        <SignalList>
+            <!-- SerDes status -->
+            <Signal capture_enable="true">lane0_pll_lock</Signal>
+            <Signal capture_enable="true">lane0_signal_detect</Signal>
+            <Signal capture_enable="true">lane0_ready</Signal>
+
+            <!-- TX flow -->
+            <Signal capture_enable="true">lane0_tx_wren</Signal>
+            <Signal capture_enable="true">lane0_tx_afull</Signal>
+
+            <!-- FSM status — TRIGGER signal -->
+            <Signal capture_enable="true">pkt_active_fsm</Signal>
+            <Signal capture_enable="true">startup_training</Signal>
+
+            <!-- FSM state machine (KEY: verify 1-byte-per-clock fix) -->
+            <Bus capture_enable="true" name="tx_state_dbg[3:0]">
+                <Signal>tx_state_dbg[3]</Signal>
+                <Signal>tx_state_dbg[2]</Signal>
+                <Signal>tx_state_dbg[1]</Signal>
+                <Signal>tx_state_dbg[0]</Signal>
+            </Bus>
+
+            <!-- Raw FSM byte (tx_word): A5,5A,FID,PKT,PLEN,LAST,00,01,...,FF,CRC -->
+            <Bus capture_enable="true" name="lane0_tx_data_fsm_byte[7:0]">
+                <Signal>lane0_tx_data_fsm_byte[7]</Signal>
+                <Signal>lane0_tx_data_fsm_byte[6]</Signal>
+                <Signal>lane0_tx_data_fsm_byte[5]</Signal>
+                <Signal>lane0_tx_data_fsm_byte[4]</Signal>
+                <Signal>lane0_tx_data_fsm_byte[3]</Signal>
+                <Signal>lane0_tx_data_fsm_byte[2]</Signal>
+                <Signal>lane0_tx_data_fsm_byte[1]</Signal>
+                <Signal>lane0_tx_data_fsm_byte[0]</Signal>
+            </Bus>
+
+            <!-- Whitened byte to FIFO (= tx_word XOR 0x55 when pkt_active) -->
+            <Bus capture_enable="true" name="lane0_tx_data[7:0]">
+                <Signal>lane0_tx_data[7]</Signal>
+                <Signal>lane0_tx_data[6]</Signal>
+                <Signal>lane0_tx_data[5]</Signal>
+                <Signal>lane0_tx_data[4]</Signal>
+                <Signal>lane0_tx_data[3]</Signal>
+                <Signal>lane0_tx_data[2]</Signal>
+                <Signal>lane0_tx_data[1]</Signal>
+                <Signal>lane0_tx_data[0]</Signal>
+            </Bus>
+        </SignalList>
+        <Triggers>
+            <Trigger index="0">
+                <SignalList>
+                    <Signal>pkt_active_fsm</Signal>
+                </SignalList>
+            </Trigger>
+        </Triggers>
+        <MatchUnits>
+            <!-- match_type=2: rising edge of pkt_active_fsm -->
+            <MatchUnit index="0" enabled="1" match_type="2" counter_enable="0"
+                       counter_width="2" counter="2" countinuous="0"
+                       func="0" value0="X" value1="X" trigger="0"/>
+        </MatchUnits>
+        <Expressions type="Static">
+            <Expression>M0</Expression>
+        </Expressions>
+    </AoCore>
+</GAO_CONFIG>

@@ -1,0 +1,276 @@
+<?xml version="1" encoding="UTF-8"?>
+<GAO_CONFIG>
+    <Version>3.0</Version>
+    <Mode>Standard</Mode>
+    <AoCore index="0" sample_clock="RGMII_RXCLK" trig_type="0" storage_depth="2048" window_num="1" capture_amount="2048" implementation="0" trigger_pos="512" module_name="top" force_trigger_by_falling_edge="false" capture_init_data_enabled="false">
+        <SignalList>
+            <Signal capture_enable="true">rst_n</Signal>
+            <Signal capture_enable="true">RGMII_RXDV</Signal>
+            <Signal capture_enable="true">gao_gmii_rx_dv_1_Q</Signal>
+            <Signal capture_enable="true">gao_gmii_rx_er_1_Q</Signal>
+            <Bus capture_enable="true" name="gao_gmii_rxd[7:0]">
+                <Signal>gao_gmii_rxd[7]</Signal>
+                <Signal>gao_gmii_rxd[6]</Signal>
+                <Signal>gao_gmii_rxd[5]</Signal>
+                <Signal>gao_gmii_rxd[4]</Signal>
+                <Signal>gao_gmii_rxd[3]</Signal>
+                <Signal>gao_gmii_rxd[2]</Signal>
+                <Signal>gao_gmii_rxd[1]</Signal>
+                <Signal>gao_gmii_rxd[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="gao_rx_state[3:0]">
+                <Signal>gao_rx_state[3]</Signal>
+                <Signal>gao_rx_state[2]</Signal>
+                <Signal>gao_rx_state[1]</Signal>
+                <Signal>gao_rx_state[0]</Signal>
+            </Bus>
+            <Signal capture_enable="true">gao_rx_bad_packet_1_Q</Signal>
+            <Signal capture_enable="true">gao_rx_pkt_valid_1_Q</Signal>
+            <Signal capture_enable="true">gao_rx_last_pkt_1_Q</Signal>
+            <Bus capture_enable="true" name="gao_rx_pkt_id[15:0]">
+                <Signal>gao_rx_pkt_id[15]</Signal>
+                <Signal>gao_rx_pkt_id[14]</Signal>
+                <Signal>gao_rx_pkt_id[13]</Signal>
+                <Signal>gao_rx_pkt_id[12]</Signal>
+                <Signal>gao_rx_pkt_id[11]</Signal>
+                <Signal>gao_rx_pkt_id[10]</Signal>
+                <Signal>gao_rx_pkt_id[9]</Signal>
+                <Signal>gao_rx_pkt_id[8]</Signal>
+                <Signal>gao_rx_pkt_id[7]</Signal>
+                <Signal>gao_rx_pkt_id[6]</Signal>
+                <Signal>gao_rx_pkt_id[5]</Signal>
+                <Signal>gao_rx_pkt_id[4]</Signal>
+                <Signal>gao_rx_pkt_id[3]</Signal>
+                <Signal>gao_rx_pkt_id[2]</Signal>
+                <Signal>gao_rx_pkt_id[1]</Signal>
+                <Signal>gao_rx_pkt_id[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="gao_rx_payload_len[15:0]">
+                <Signal>gao_rx_payload_len[15]</Signal>
+                <Signal>gao_rx_payload_len[14]</Signal>
+                <Signal>gao_rx_payload_len[13]</Signal>
+                <Signal>gao_rx_payload_len[12]</Signal>
+                <Signal>gao_rx_payload_len[11]</Signal>
+                <Signal>gao_rx_payload_len[10]</Signal>
+                <Signal>gao_rx_payload_len[9]</Signal>
+                <Signal>gao_rx_payload_len[8]</Signal>
+                <Signal>gao_rx_payload_len[7]</Signal>
+                <Signal>gao_rx_payload_len[6]</Signal>
+                <Signal>gao_rx_payload_len[5]</Signal>
+                <Signal>gao_rx_payload_len[4]</Signal>
+                <Signal>gao_rx_payload_len[3]</Signal>
+                <Signal>gao_rx_payload_len[2]</Signal>
+                <Signal>gao_rx_payload_len[1]</Signal>
+                <Signal>gao_rx_payload_len[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="gao_rx_offset[15:0]">
+                <Signal>gao_rx_offset[15]</Signal>
+                <Signal>gao_rx_offset[14]</Signal>
+                <Signal>gao_rx_offset[13]</Signal>
+                <Signal>gao_rx_offset[12]</Signal>
+                <Signal>gao_rx_offset[11]</Signal>
+                <Signal>gao_rx_offset[10]</Signal>
+                <Signal>gao_rx_offset[9]</Signal>
+                <Signal>gao_rx_offset[8]</Signal>
+                <Signal>gao_rx_offset[7]</Signal>
+                <Signal>gao_rx_offset[6]</Signal>
+                <Signal>gao_rx_offset[5]</Signal>
+                <Signal>gao_rx_offset[4]</Signal>
+                <Signal>gao_rx_offset[3]</Signal>
+                <Signal>gao_rx_offset[2]</Signal>
+                <Signal>gao_rx_offset[1]</Signal>
+                <Signal>gao_rx_offset[0]</Signal>
+            </Bus>
+            <Signal capture_enable="true">gao_fifo_wr_en_1_Q</Signal>
+            <Signal capture_enable="true">gao_fifo_rd_en_1_Q</Signal>
+            <Signal capture_enable="true">gao_fifo_empty_1_Q</Signal>
+            <Signal capture_enable="true">gao_fifo_full_1_Q</Signal>
+            <Signal capture_enable="true">gao_ram_wr_en_1_Q</Signal>
+            <Bus capture_enable="true" name="gao_ram_wr_addr[15:0]">
+                <Signal>gao_ram_wr_addr[15]</Signal>
+                <Signal>gao_ram_wr_addr[14]</Signal>
+                <Signal>gao_ram_wr_addr[13]</Signal>
+                <Signal>gao_ram_wr_addr[12]</Signal>
+                <Signal>gao_ram_wr_addr[11]</Signal>
+                <Signal>gao_ram_wr_addr[10]</Signal>
+                <Signal>gao_ram_wr_addr[9]</Signal>
+                <Signal>gao_ram_wr_addr[8]</Signal>
+                <Signal>gao_ram_wr_addr[7]</Signal>
+                <Signal>gao_ram_wr_addr[6]</Signal>
+                <Signal>gao_ram_wr_addr[5]</Signal>
+                <Signal>gao_ram_wr_addr[4]</Signal>
+                <Signal>gao_ram_wr_addr[3]</Signal>
+                <Signal>gao_ram_wr_addr[2]</Signal>
+                <Signal>gao_ram_wr_addr[1]</Signal>
+                <Signal>gao_ram_wr_addr[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="gao_ram_wr_data[7:0]">
+                <Signal>gao_ram_wr_data[7]</Signal>
+                <Signal>gao_ram_wr_data[6]</Signal>
+                <Signal>gao_ram_wr_data[5]</Signal>
+                <Signal>gao_ram_wr_data[4]</Signal>
+                <Signal>gao_ram_wr_data[3]</Signal>
+                <Signal>gao_ram_wr_data[2]</Signal>
+                <Signal>gao_ram_wr_data[1]</Signal>
+                <Signal>gao_ram_wr_data[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="gao_frame_len_reg[15:0]">
+                <Signal>gao_frame_len_reg[15]</Signal>
+                <Signal>gao_frame_len_reg[14]</Signal>
+                <Signal>gao_frame_len_reg[13]</Signal>
+                <Signal>gao_frame_len_reg[12]</Signal>
+                <Signal>gao_frame_len_reg[11]</Signal>
+                <Signal>gao_frame_len_reg[10]</Signal>
+                <Signal>gao_frame_len_reg[9]</Signal>
+                <Signal>gao_frame_len_reg[8]</Signal>
+                <Signal>gao_frame_len_reg[7]</Signal>
+                <Signal>gao_frame_len_reg[6]</Signal>
+                <Signal>gao_frame_len_reg[5]</Signal>
+                <Signal>gao_frame_len_reg[4]</Signal>
+                <Signal>gao_frame_len_reg[3]</Signal>
+                <Signal>gao_frame_len_reg[2]</Signal>
+                <Signal>gao_frame_len_reg[1]</Signal>
+                <Signal>gao_frame_len_reg[0]</Signal>
+            </Bus>
+            <Signal capture_enable="true">gao_jpeg_header_ok_1_Q</Signal>
+            <Signal capture_enable="true">gao_jpeg_tail_ok_1_Q</Signal>
+            <Signal capture_enable="true">gao_rx_frame_done_1_Q</Signal>
+            <Signal capture_enable="true">gao_frame_ready_1_Q</Signal>
+            <Signal capture_enable="true">gao_frame_ready_toggle_1_Q</Signal>
+            <Signal capture_enable="true">gao_tx_frame_ready_1_Q</Signal>
+            <Signal capture_enable="true">gao_tx_start_1_Q</Signal>
+            <Bus capture_enable="true" name="gao_tx_addr[15:0]">
+                <Signal>gao_tx_addr[15]</Signal>
+                <Signal>gao_tx_addr[14]</Signal>
+                <Signal>gao_tx_addr[13]</Signal>
+                <Signal>gao_tx_addr[12]</Signal>
+                <Signal>gao_tx_addr[11]</Signal>
+                <Signal>gao_tx_addr[10]</Signal>
+                <Signal>gao_tx_addr[9]</Signal>
+                <Signal>gao_tx_addr[8]</Signal>
+                <Signal>gao_tx_addr[7]</Signal>
+                <Signal>gao_tx_addr[6]</Signal>
+                <Signal>gao_tx_addr[5]</Signal>
+                <Signal>gao_tx_addr[4]</Signal>
+                <Signal>gao_tx_addr[3]</Signal>
+                <Signal>gao_tx_addr[2]</Signal>
+                <Signal>gao_tx_addr[1]</Signal>
+                <Signal>gao_tx_addr[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="gao_tx_data[7:0]">
+                <Signal>gao_tx_data[7]</Signal>
+                <Signal>gao_tx_data[6]</Signal>
+                <Signal>gao_tx_data[5]</Signal>
+                <Signal>gao_tx_data[4]</Signal>
+                <Signal>gao_tx_data[3]</Signal>
+                <Signal>gao_tx_data[2]</Signal>
+                <Signal>gao_tx_data[1]</Signal>
+                <Signal>gao_tx_data[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="gao_dbg_rx_pkt_count[7:0]">
+                <Signal>gao_dbg_rx_pkt_count[7]</Signal>
+                <Signal>gao_dbg_rx_pkt_count[6]</Signal>
+                <Signal>gao_dbg_rx_pkt_count[5]</Signal>
+                <Signal>gao_dbg_rx_pkt_count[4]</Signal>
+                <Signal>gao_dbg_rx_pkt_count[3]</Signal>
+                <Signal>gao_dbg_rx_pkt_count[2]</Signal>
+                <Signal>gao_dbg_rx_pkt_count[1]</Signal>
+                <Signal>gao_dbg_rx_pkt_count[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="gao_dbg_fifo_wr_count[7:0]">
+                <Signal>gao_dbg_fifo_wr_count[7]</Signal>
+                <Signal>gao_dbg_fifo_wr_count[6]</Signal>
+                <Signal>gao_dbg_fifo_wr_count[5]</Signal>
+                <Signal>gao_dbg_fifo_wr_count[4]</Signal>
+                <Signal>gao_dbg_fifo_wr_count[3]</Signal>
+                <Signal>gao_dbg_fifo_wr_count[2]</Signal>
+                <Signal>gao_dbg_fifo_wr_count[1]</Signal>
+                <Signal>gao_dbg_fifo_wr_count[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="gao_dbg_fifo_rd_count[7:0]">
+                <Signal>gao_dbg_fifo_rd_count[7]</Signal>
+                <Signal>gao_dbg_fifo_rd_count[6]</Signal>
+                <Signal>gao_dbg_fifo_rd_count[5]</Signal>
+                <Signal>gao_dbg_fifo_rd_count[4]</Signal>
+                <Signal>gao_dbg_fifo_rd_count[3]</Signal>
+                <Signal>gao_dbg_fifo_rd_count[2]</Signal>
+                <Signal>gao_dbg_fifo_rd_count[1]</Signal>
+                <Signal>gao_dbg_fifo_rd_count[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="gao_dbg_ram_wr_count[7:0]">
+                <Signal>gao_dbg_ram_wr_count[7]</Signal>
+                <Signal>gao_dbg_ram_wr_count[6]</Signal>
+                <Signal>gao_dbg_ram_wr_count[5]</Signal>
+                <Signal>gao_dbg_ram_wr_count[4]</Signal>
+                <Signal>gao_dbg_ram_wr_count[3]</Signal>
+                <Signal>gao_dbg_ram_wr_count[2]</Signal>
+                <Signal>gao_dbg_ram_wr_count[1]</Signal>
+                <Signal>gao_dbg_ram_wr_count[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="gao_dbg_frame_done_count[7:0]">
+                <Signal>gao_dbg_frame_done_count[7]</Signal>
+                <Signal>gao_dbg_frame_done_count[6]</Signal>
+                <Signal>gao_dbg_frame_done_count[5]</Signal>
+                <Signal>gao_dbg_frame_done_count[4]</Signal>
+                <Signal>gao_dbg_frame_done_count[3]</Signal>
+                <Signal>gao_dbg_frame_done_count[2]</Signal>
+                <Signal>gao_dbg_frame_done_count[1]</Signal>
+                <Signal>gao_dbg_frame_done_count[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="gao_dbg_bad_packet_count[7:0]">
+                <Signal>gao_dbg_bad_packet_count[7]</Signal>
+                <Signal>gao_dbg_bad_packet_count[6]</Signal>
+                <Signal>gao_dbg_bad_packet_count[5]</Signal>
+                <Signal>gao_dbg_bad_packet_count[4]</Signal>
+                <Signal>gao_dbg_bad_packet_count[3]</Signal>
+                <Signal>gao_dbg_bad_packet_count[2]</Signal>
+                <Signal>gao_dbg_bad_packet_count[1]</Signal>
+                <Signal>gao_dbg_bad_packet_count[0]</Signal>
+            </Bus>
+        </SignalList>
+        <Triggers>
+            <Trigger index="0">
+                <SignalList>
+                    <Signal>gao_gmii_rx_dv_1_Q</Signal>
+                </SignalList>
+            </Trigger>
+            <Trigger index="1"/>
+            <Trigger index="2"/>
+            <Trigger index="3"/>
+            <Trigger index="4"/>
+            <Trigger index="5"/>
+            <Trigger index="6"/>
+            <Trigger index="7"/>
+            <Trigger index="8"/>
+            <Trigger index="9"/>
+            <Trigger index="10"/>
+            <Trigger index="11"/>
+            <Trigger index="12"/>
+            <Trigger index="13"/>
+            <Trigger index="14"/>
+            <Trigger index="15"/>
+        </Triggers>
+        <MatchUnits>
+            <MatchUnit index="0" enabled="1" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="1" value1="1" trigger="0"/>
+            <MatchUnit index="1" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="2" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="3" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="4" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="5" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="6" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="7" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="8" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="9" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="10" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="11" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="12" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="13" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="14" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="15" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+        </MatchUnits>
+        <Expressions type="Static">
+            <Expression>M0</Expression>
+        </Expressions>
+    </AoCore>
+    <GAO_ID>0111000110110100</GAO_ID>
+</GAO_CONFIG>

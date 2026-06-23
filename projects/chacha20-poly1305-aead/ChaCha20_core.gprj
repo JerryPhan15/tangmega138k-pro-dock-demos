@@ -1,0 +1,16 @@
+<?xml version="1" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW5AST-138C" pn="GW5AST-LV138PG676AC1/I0">gw5ast138c-005</Device>
+    <FileList>
+        <File path="src/aead_decrypt_top.v" type="file.verilog" enable="1"/>
+        <File path="src/aead_top.v" type="file.verilog" enable="1"/>
+        <File path="src/be_to_le_32.v" type="file.verilog" enable="1"/>
+        <File path="src/chacha20_core.v" type="file.verilog" enable="1"/>
+        <File path="src/chacha20_qr.v" type="file.verilog" enable="1"/>
+        <File path="src/poly1305_core.v" type="file.verilog" enable="1"/>
+        <File path="src/poly1305_math.v" type="file.verilog" enable="1"/>
+    </FileList>
+</Project>

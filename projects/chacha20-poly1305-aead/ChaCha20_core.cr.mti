@@ -1,0 +1,29 @@
+{C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/chacha20_core.v} {1 {vlog -work work -stats=none {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/chacha20_core.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module chacha20_core
+
+Top level modules:
+	chacha20_core
+
+} {} {}} {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/tb_chacha20_core.v} {1 {vlog -work work -stats=none {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/tb_chacha20_core.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module tb_chacha20_core
+
+Top level modules:
+	tb_chacha20_core
+
+} {} {}} {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/chacha20_qr.v} {1 {vlog -work work -stats=none {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/chacha20_qr.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module chacha20_qr
+
+Top level modules:
+	chacha20_qr
+
+} {} {}} {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/be_to_le_32.v} {1 {vlog -work work -stats=none {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/be_to_le_32.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module be_to_le_32
+
+Top level modules:
+	be_to_le_32
+
+} {} {}}

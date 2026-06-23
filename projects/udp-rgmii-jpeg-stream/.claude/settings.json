@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Gowin/**)",
+      "PowerShell(& \"C:\\\\Gowin\\\\Gowin_V1.9.12_x64\\\\IDE\\\\bin\\\\gw_sh.exe\" \"C:\\\\Temp\\\\build_aead.tcl\")",
+      "Bash(python verify_crypto.py)",
+      "Read(//c//**)",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\ADMIN\\\\OneDrive\\\\Desktop\\\\Ethernet_AEAD\\\\impl\" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName | Where-Object { $_.FullName -match \"\\\\.\\(log|rpt|txt\\)$\" } | Select-Object -First 20)",
+      "Bash(python -c ' *)",
+      "PowerShell(cd \"C:\\\\Users\\\\ADMIN\\\\OneDrive\\\\Desktop\\\\Ethernet_AEAD\"; $gw_sh = \"C:\\\\Gowin\\\\Gowin_V1.9.12\\\\IDE\\\\bin\\\\gw_sh.exe\"; if \\(Test-Path $gw_sh\\) { Write-Host \"Found gw_sh at $gw_sh\" } else { Get-ChildItem \"C:\\\\Gowin\" -Filter \"gw_sh.exe\" -Recurse | Select-Object -First 3 FullName })",
+      "PowerShell(Get-NetAdapter | Where-Object {$_.Status -eq \"Up\"} | Select-Object Name, MacAddress, LinkSpeed | Format-Table -AutoSize)",
+      "PowerShell(Get-NetAdapter -IncludeHidden)",
+      "PowerShell(python -c \"import cryptography; print\\('cryptography OK'\\)\" 2>&1)",
+      "PowerShell(python -c \"import cv2; print\\('opencv OK'\\)\" 2>&1)",
+      "PowerShell(python -c \"from PIL import Image; print\\('Pillow OK'\\)\" 2>&1)",
+      "PowerShell(pip install cryptography opencv-python 2>&1)",
+      "PowerShell(python --version 2>&1; \\(Get-Command python\\).Source 2>&1; py -3.10 -c \"import cv2, cryptography; print\\('OK'\\)\" 2>&1)",
+      "PowerShell(python -m pip install cryptography opencv-python 2>&1)",
+      "PowerShell(Get-NetAdapter | Where-Object {$_.InterfaceIndex -eq 4} | Select-Object Name, MacAddress, InterfaceDescription)",
+      "PowerShell(Set-Location \"C:\\\\Users\\\\ADMIN\\\\OneDrive\\\\Desktop\\\\Ethernet_AEAD\"; & \"C:\\\\Gowin\\\\Gowin_V1.9.12_x64\\\\IDE\\\\bin\\\\gw_sh.exe\" run_impl.tcl 2>&1 | Tee-Object -FilePath \"C:\\\\Temp\\\\build4_log.txt\"; Write-Host \"Exit code: $LASTEXITCODE\")",
+      "Bash(\"C:\\\\Gowin\\\\Gowin_V1.9.12_x64\\\\IDE\\\\bin\\\\gw_sh.exe\" impl/run.tcl)",
+      "Bash(\"C:\\\\Gowin\\\\Gowin_V1.9.12_x64\\\\IDE\\\\bin\\\\gw_sh.exe\" \"C:\\\\Users\\\\ADMIN\\\\OneDrive\\\\Desktop\\\\Ethernet_AEAD\\\\run_impl.tcl\")"
+    ]
+  }
+}

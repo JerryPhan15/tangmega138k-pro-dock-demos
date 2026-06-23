@@ -1,0 +1,154 @@
+<?xml version="1" encoding="UTF-8"?>
+<GAO_CONFIG>
+    <Version>3.0</Version>
+    <Mode>Standard</Mode>
+    <AoCore index="0" sample_clock="sys_clk" trig_type="0" storage_depth="2048" window_num="1" capture_amount="1024" implementation="0" trigger_pos="256" module_name="top" force_trigger_by_falling_edge="false" capture_init_data_enabled="false">
+        <SignalList>
+            <Signal capture_enable="true">sw1</Signal>
+            <Signal capture_enable="true">dbg_pll_lock</Signal>
+            <Signal capture_enable="true">dbg_hdmi_resetn</Signal>
+            <Signal capture_enable="true">dbg_load_done</Signal>
+            <Signal capture_enable="true">fb_wr_en</Signal>
+            <Signal capture_enable="true">axis_tvalid</Signal>
+            <Signal capture_enable="true">axis_tready</Signal>
+            <Bus capture_enable="true" name="dbg_issue_count[16:0]">
+                <Signal>dbg_issue_count[16]</Signal>
+                <Signal>dbg_issue_count[15]</Signal>
+                <Signal>dbg_issue_count[14]</Signal>
+                <Signal>dbg_issue_count[13]</Signal>
+                <Signal>dbg_issue_count[12]</Signal>
+                <Signal>dbg_issue_count[11]</Signal>
+                <Signal>dbg_issue_count[10]</Signal>
+                <Signal>dbg_issue_count[9]</Signal>
+                <Signal>dbg_issue_count[8]</Signal>
+                <Signal>dbg_issue_count[7]</Signal>
+                <Signal>dbg_issue_count[6]</Signal>
+                <Signal>dbg_issue_count[5]</Signal>
+                <Signal>dbg_issue_count[4]</Signal>
+                <Signal>dbg_issue_count[3]</Signal>
+                <Signal>dbg_issue_count[2]</Signal>
+                <Signal>dbg_issue_count[1]</Signal>
+                <Signal>dbg_issue_count[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="dbg_write_count[16:0]">
+                <Signal>dbg_write_count[16]</Signal>
+                <Signal>dbg_write_count[15]</Signal>
+                <Signal>dbg_write_count[14]</Signal>
+                <Signal>dbg_write_count[13]</Signal>
+                <Signal>dbg_write_count[12]</Signal>
+                <Signal>dbg_write_count[11]</Signal>
+                <Signal>dbg_write_count[10]</Signal>
+                <Signal>dbg_write_count[9]</Signal>
+                <Signal>dbg_write_count[8]</Signal>
+                <Signal>dbg_write_count[7]</Signal>
+                <Signal>dbg_write_count[6]</Signal>
+                <Signal>dbg_write_count[5]</Signal>
+                <Signal>dbg_write_count[4]</Signal>
+                <Signal>dbg_write_count[3]</Signal>
+                <Signal>dbg_write_count[2]</Signal>
+                <Signal>dbg_write_count[1]</Signal>
+                <Signal>dbg_write_count[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="rom_addr[15:0]">
+                <Signal>rom_addr[15]</Signal>
+                <Signal>rom_addr[14]</Signal>
+                <Signal>rom_addr[13]</Signal>
+                <Signal>rom_addr[12]</Signal>
+                <Signal>rom_addr[11]</Signal>
+                <Signal>rom_addr[10]</Signal>
+                <Signal>rom_addr[9]</Signal>
+                <Signal>rom_addr[8]</Signal>
+                <Signal>rom_addr[7]</Signal>
+                <Signal>rom_addr[6]</Signal>
+                <Signal>rom_addr[5]</Signal>
+                <Signal>rom_addr[4]</Signal>
+                <Signal>rom_addr[3]</Signal>
+                <Signal>rom_addr[2]</Signal>
+                <Signal>rom_addr[1]</Signal>
+                <Signal>rom_addr[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="rom_data[7:0]">
+                <Signal>rom_data[7]</Signal>
+                <Signal>rom_data[6]</Signal>
+                <Signal>rom_data[5]</Signal>
+                <Signal>rom_data[4]</Signal>
+                <Signal>rom_data[3]</Signal>
+                <Signal>rom_data[2]</Signal>
+                <Signal>rom_data[1]</Signal>
+                <Signal>rom_data[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="fb_wr_addr[15:0]">
+                <Signal>fb_wr_addr[15]</Signal>
+                <Signal>fb_wr_addr[14]</Signal>
+                <Signal>fb_wr_addr[13]</Signal>
+                <Signal>fb_wr_addr[12]</Signal>
+                <Signal>fb_wr_addr[11]</Signal>
+                <Signal>fb_wr_addr[10]</Signal>
+                <Signal>fb_wr_addr[9]</Signal>
+                <Signal>fb_wr_addr[8]</Signal>
+                <Signal>fb_wr_addr[7]</Signal>
+                <Signal>fb_wr_addr[6]</Signal>
+                <Signal>fb_wr_addr[5]</Signal>
+                <Signal>fb_wr_addr[4]</Signal>
+                <Signal>fb_wr_addr[3]</Signal>
+                <Signal>fb_wr_addr[2]</Signal>
+                <Signal>fb_wr_addr[1]</Signal>
+                <Signal>fb_wr_addr[0]</Signal>
+            </Bus>
+            <Bus capture_enable="true" name="fb_wr_data[7:0]">
+                <Signal>fb_wr_data[7]</Signal>
+                <Signal>fb_wr_data[6]</Signal>
+                <Signal>fb_wr_data[5]</Signal>
+                <Signal>fb_wr_data[4]</Signal>
+                <Signal>fb_wr_data[3]</Signal>
+                <Signal>fb_wr_data[2]</Signal>
+                <Signal>fb_wr_data[1]</Signal>
+                <Signal>fb_wr_data[0]</Signal>
+            </Bus>
+        </SignalList>
+        <Triggers>
+            <Trigger index="0">
+                <SignalList>
+                    <Signal>sw1</Signal>
+                </SignalList>
+            </Trigger>
+            <Trigger index="1"/>
+            <Trigger index="2"/>
+            <Trigger index="3"/>
+            <Trigger index="4"/>
+            <Trigger index="5"/>
+            <Trigger index="6"/>
+            <Trigger index="7"/>
+            <Trigger index="8"/>
+            <Trigger index="9"/>
+            <Trigger index="10"/>
+            <Trigger index="11"/>
+            <Trigger index="12"/>
+            <Trigger index="13"/>
+            <Trigger index="14"/>
+            <Trigger index="15"/>
+        </Triggers>
+        <MatchUnits>
+            <MatchUnit index="0" enabled="1" match_type="1" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="X" value1="1" trigger="0"/>
+            <MatchUnit index="1" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="2" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="3" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="4" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="5" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="6" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="7" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="8" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="9" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="10" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="11" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="12" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="13" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="14" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+            <MatchUnit index="15" enabled="0" match_type="0" counter_enable="0" counter_width="2" counter="2" countinuous="0" func="0" value0="" value1=""/>
+        </MatchUnits>
+        <Expressions type="Static">
+            <Expression>M0</Expression>
+        </Expressions>
+    </AoCore>
+    <GAO_ID>0001100100201118</GAO_ID>
+</GAO_CONFIG>

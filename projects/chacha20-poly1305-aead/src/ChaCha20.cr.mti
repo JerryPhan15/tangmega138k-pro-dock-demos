@@ -1,0 +1,51 @@
+{C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/src/chacha20_qr.v} {1 {vlog -work work -stats=none {C:\Gowin\Tang Mega\project\ChaCha20\ChaCha20_core\src\chacha20_qr.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module chacha20_qr
+
+Top level modules:
+	chacha20_qr
+
+} {} {}} {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/src/poly1305_core.v} {2 {vlog -work work -stats=none {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/src/poly1305_core.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module poly1305_core
+** Warning: C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/src/poly1305_core.v(66): (vlog-2600) [RDGN] - Redundant digits in numeric literal.
+
+Top level modules:
+	poly1305_core
+
+} {} {}} {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/src/aead_top.v} {1 {vlog -work work -stats=none {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/src/aead_top.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module aead_top
+
+Top level modules:
+	aead_top
+
+} {} {}} {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/src/be_to_le_32.v} {1 {vlog -work work -stats=none {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/src/be_to_le_32.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module be_to_le_32
+
+Top level modules:
+	be_to_le_32
+
+} {} {}} {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/src/tb_aead_top.v} {1 {vlog -work work -stats=none {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/src/tb_aead_top.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module tb_aead_top
+
+Top level modules:
+	tb_aead_top
+
+} {} {}} {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/src/poly1305_math.v} {1 {vlog -work work -stats=none {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/src/poly1305_math.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module poly1305_math
+
+Top level modules:
+	poly1305_math
+
+} {} {}} {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/src/chacha20_core.v} {1 {vlog -work work -stats=none {C:/Gowin/Tang Mega/project/ChaCha20/ChaCha20_core/src/chacha20_core.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module chacha20_core
+
+Top level modules:
+	chacha20_core
+
+} {} {}}

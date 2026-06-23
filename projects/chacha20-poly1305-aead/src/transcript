@@ -1,0 +1,178 @@
+# do run_roundtrip.do
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap work work 
+# Modifying C:/intelFPGA/18.1/modelsim_ase/win32aloem/../modelsim.ini
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:27:02 on Jun 21,2026
+# vlog -reportprogress 300 -work work be_to_le_32.v 
+# -- Compiling module be_to_le_32
+# 
+# Top level modules:
+# 	be_to_le_32
+# End time: 01:27:02 on Jun 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:27:02 on Jun 21,2026
+# vlog -reportprogress 300 -work work chacha20_qr.v 
+# -- Compiling module chacha20_qr
+# 
+# Top level modules:
+# 	chacha20_qr
+# End time: 01:27:03 on Jun 21,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:27:03 on Jun 21,2026
+# vlog -reportprogress 300 -work work chacha20_core.v 
+# -- Compiling module chacha20_core
+# 
+# Top level modules:
+# 	chacha20_core
+# End time: 01:27:03 on Jun 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:27:03 on Jun 21,2026
+# vlog -reportprogress 300 -work work poly1305_math.v 
+# -- Compiling module poly1305_math
+# 
+# Top level modules:
+# 	poly1305_math
+# End time: 01:27:03 on Jun 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:27:03 on Jun 21,2026
+# vlog -reportprogress 300 -work work poly1305_core.v 
+# -- Compiling module poly1305_core
+# ** Warning: poly1305_core.v(66): (vlog-2600) [RDGN] - Redundant digits in numeric literal.
+# 
+# Top level modules:
+# 	poly1305_core
+# End time: 01:27:03 on Jun 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 1
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:27:03 on Jun 21,2026
+# vlog -reportprogress 300 -work work aead_top.v 
+# -- Compiling module aead_top
+# 
+# Top level modules:
+# 	aead_top
+# End time: 01:27:03 on Jun 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:27:04 on Jun 21,2026
+# vlog -reportprogress 300 -work work aead_decrypt_top.v 
+# -- Compiling module aead_decrypt_top
+# 
+# Top level modules:
+# 	aead_decrypt_top
+# End time: 01:27:04 on Jun 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 01:27:04 on Jun 21,2026
+# vlog -reportprogress 300 -work work tb_aead_roundtrip.v 
+# -- Compiling module tb_aead_roundtrip
+# 
+# Top level modules:
+# 	tb_aead_roundtrip
+# End time: 01:27:04 on Jun 21,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs="+acc" work.tb_aead_roundtrip 
+# Start time: 01:27:07 on Jun 21,2026
+# Loading work.tb_aead_roundtrip
+# Loading work.chacha20_core
+# Loading work.chacha20_qr
+# Loading work.poly1305_core
+# Loading work.poly1305_math
+# Loading work.aead_decrypt_top
+# Loading work.be_to_le_32
+# 1
+# ================================================================
+#    DEMO ROUND-TRIP CHACHA20-POLY1305 AEAD - RFC 8439
+# ================================================================
+# [70000 ns] PHASE 1: ENCRYPT: POLY KEY, KEYSTREAM, CIPHERTEXT, TAG
+# [70000 ns] BAT DAU ENCRYPT: plaintext goc -> ciphertext + tag
+# [75000 ns] ENCRYPT FSM: ChaCha20 counter=0 sinh khoa Poly1305
+# [335000 ns] ENCRYPT FSM: ChaCha20 counter=1 sinh 64 byte keystream dau
+# [575000 ns] ENCRYPT FSM: ChaCha20 counter=2 sinh 50 byte keystream cuoi
+# [815000 ns] ENCRYPT FSM: Poly1305 nap AAD + padding
+# [835000 ns] ENCRYPT FSM: Poly1305 nap ciphertext offset=0
+# [855000 ns] ENCRYPT FSM: Poly1305 nap ciphertext offset=16
+# [875000 ns] ENCRYPT FSM: Poly1305 nap ciphertext offset=32
+# [895000 ns] ENCRYPT FSM: Poly1305 nap ciphertext offset=48
+# [915000 ns] ENCRYPT FSM: Poly1305 nap ciphertext offset=64
+# [935000 ns] ENCRYPT FSM: Poly1305 nap ciphertext offset=80
+# [955000 ns] ENCRYPT FSM: Poly1305 nap ciphertext offset=96
+# [975000 ns] ENCRYPT FSM: Poly1305 nap ciphertext offset=112
+# [995000 ns] ENCRYPT FSM: Poly1305 nap length block
+# [1005000 ns] ENCRYPT FSM: Cho MAC tag
+# [1035000 ns] ENCRYPT FSM: Hoan tat encrypt
+# [1035000 ns] ENCRYPT XONG
+# Ciphertext 114 byte:
+# d31a8d34648e60db7b86afbc53ef7ec2a4aded51296e08fea9e2b5a736ee62d6
+# 3dbea45e8ca9671282fafb69da92728b1a71de0a9e060b2905d6a5b67ecd3b36
+# 92ddbd7f2d778b8c9803aee328091b58fab324e4fad675945585808b4831d7bc
+# 3ff4def08e4b7a9de576d26586cec64b6116
+# MAC tag: 1ae10b594f09e26a7e902ecbd0600691
+# [PASS] Encrypt khop RFC 8439: ciphertext 114/114 byte va tag 16/16 byte
+# [PASS] Truc quan bao mat: ciphertext khac plaintext tren bus 114 byte
+# [1065000 ns] PHASE 2: DECRYPT VALID: VERIFY TAG THEN RECOVER PLAINTEXT
+# [1065000 ns] BAT DAU DECRYPT HOP LE: ciphertext + tag dung
+# [1065000 ns] DECRYPT FSM: ChaCha20 counter=0 sinh khoa Poly1305
+# [1325000 ns] DECRYPT FSM: Poly1305 nap AAD + padding
+# [1345000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [1365000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [1385000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [1405000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [1425000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [1445000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [1465000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [1485000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [1505000 ns] DECRYPT FSM: Poly1305 nap length block
+# [1545000 ns] DECRYPT FSM: So sanh tag
+# [1555000 ns] DECRYPT FSM: Tag dung, ChaCha20 counter=1
+# [1795000 ns] DECRYPT FSM: ChaCha20 counter=2
+# [2035000 ns] DECRYPT FSM: Hoan tat decrypt hop le
+# [PASS] Round-trip thanh cong: plaintext khoi phuc khop 100% voi plaintext goc (114/114 byte)
+# [2095000 ns] PHASE 3: AUTH NEGATIVE: FLIP ONE TAG BIT
+# [2095000 ns] BAT DAU TEST AM TINH: lat 1 bit cua tag truoc khi decrypt
+# [2095000 ns] DECRYPT FSM: ChaCha20 counter=0 sinh khoa Poly1305
+# [2355000 ns] DECRYPT FSM: Poly1305 nap AAD + padding
+# [2375000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [2395000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [2415000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [2435000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [2455000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [2475000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [2495000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [2515000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [2535000 ns] DECRYPT FSM: Poly1305 nap length block
+# [2575000 ns] DECRYPT FSM: So sanh tag
+# [2585000 ns] DECRYPT FSM: Tag sai, tu choi plaintext
+# [PASS] Test tag sai thanh cong: tag_valid=0, auth_failed=1, plaintext_valid=0
+# [2645000 ns] PHASE 4: AUTH NEGATIVE: FLIP ONE CIPHERTEXT BIT
+# [2645000 ns] BAT DAU TEST AM TINH: lat 1 bit ciphertext nhung giu tag goc
+# [2645000 ns] DECRYPT FSM: ChaCha20 counter=0 sinh khoa Poly1305
+# [2905000 ns] DECRYPT FSM: Poly1305 nap AAD + padding
+# [2925000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [2945000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [2965000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [2985000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [3005000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [3025000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [3045000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [3065000 ns] DECRYPT FSM: Poly1305 nap ciphertext
+# [3085000 ns] DECRYPT FSM: Poly1305 nap length block
+# [3125000 ns] DECRYPT FSM: So sanh tag
+# [3135000 ns] DECRYPT FSM: Tag sai, tu choi plaintext
+# [PASS] Test ciphertext sai thanh cong: tag_valid=0, auth_failed=1, plaintext_valid=0
+# [3155000 ns] PHASE 5: FINAL VERDICT
+# [PASS] OVERALL: RFC match + round-trip + tag tamper reject + ciphertext tamper reject
+# ================================================================
+#    KET THUC DEMO ROUND-TRIP
+# ================================================================
+# ** Note: $finish    : tb_aead_roundtrip.v(570)
+#    Time: 3205 ns  Iteration: 0  Instance: /tb_aead_roundtrip
+# 1
+# Break in Module tb_aead_roundtrip at tb_aead_roundtrip.v line 570
+# 0 ps
+# 3365250 ps
+# WARNING: No extended dataflow license exists

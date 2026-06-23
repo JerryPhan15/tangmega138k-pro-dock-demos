@@ -1,0 +1,15 @@
+[General]
+ipc_version=4
+file=gowin_prom
+module=jpeg_rom
+target_device=gw5ast138b-007
+type=ram_prom
+version=1.0
+
+[Config]
+DEPTH=65536
+LANG=0
+MEM_FILE=../../../tools/UTE.mi
+READ=1
+RESET_MODE=true
+WIDTH=8

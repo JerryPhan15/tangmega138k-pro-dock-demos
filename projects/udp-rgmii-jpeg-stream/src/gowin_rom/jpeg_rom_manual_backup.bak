@@ -1,0 +1,30 @@
+module jpeg_rom (
+    output reg [7:0] dout,
+    input            clk,
+    input            oce,
+    input            ce,
+    input            reset,
+    input      [15:0] ad
+);
+
+localparam integer ROM_DEPTH = 65536;
+
+integer i;
+reg [7:0] rom_mem [0:ROM_DEPTH-1] /* synthesis syn_romstyle = "block_rom" syn_ramstyle = "block_ram" */;
+
+initial begin
+    for (i = 0; i < ROM_DEPTH; i = i + 1)
+        rom_mem[i] = 8'h00;
+
+    $readmemh("src/gowin_rom/jpeg_65536.mem", rom_mem);
+end
+
+always @(posedge clk) begin
+    if (reset) begin
+        dout <= 8'd0;
+    end else if (ce && oce) begin
+        dout <= rom_mem[ad];
+    end
+end
+
+endmodule
